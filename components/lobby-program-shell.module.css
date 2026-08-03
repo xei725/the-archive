@@ -1,0 +1,131 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(12px, 4vw, 52px);
+  background:
+    radial-gradient(circle at 52% 32%, rgb(43 45 39 / 0.42), transparent 44%),
+    #080907;
+  color: #080808;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.desktop::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(255 255 255 / 0.018) 4px);
+  content: "";
+  pointer-events: none;
+}
+
+.window {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(980px, 100%);
+  height: min(720px, 100%);
+  min-height: 0;
+  flex-direction: column;
+  border: 2px solid #b7b5aa;
+  background: #c8c5b9;
+  box-shadow:
+    0 0 0 1px #171715,
+    12px 14px 0 rgb(0 0 0 / 0.44);
+}
+
+.titlebar {
+  display: grid;
+  min-height: 34px;
+  grid-template-columns: 20px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid #090909;
+  padding: 3px 4px 3px 7px;
+  background: linear-gradient(90deg, #171813, #4d4c45);
+  color: #d9d5c8;
+}
+
+.titlebar h1 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.programIcon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 2px groove #c8c5b9;
+  background: #20271e;
+}
+
+.close {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 2px outset #dedbcf;
+  background: #aaa89f;
+  color: #080808;
+  font-family: Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.close:active {
+  border-style: inset;
+}
+
+.menu {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: clamp(15px, 3vw, 31px);
+  border-bottom: 2px groove #efede6;
+  padding: 0 14px;
+  background: #c8c5b9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  text-transform: lowercase;
+}
+
+.menu span::first-letter {
+  text-decoration: underline;
+}
+
+.content {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  border: 3px inset #dddbd1;
+  margin: 4px;
+  background: #e2dfd5;
+}
+
+@media (max-width: 640px) {
+  .desktop {
+    align-items: stretch;
+    padding: 8px;
+  }
+
+  .window {
+    height: 100%;
+  }
+
+  .menu {
+    gap: 14px;
+    overflow: hidden;
+    font-size: 0.78rem;
+  }
+}

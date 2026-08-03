@@ -1,0 +1,352 @@
+.webBody,
+.diaryBody,
+.audioBody,
+.resultBody {
+  height: 100%;
+  overflow: auto;
+}
+
+.webBody {
+  display: flex;
+  flex-direction: column;
+  background: #d8d3c4;
+}
+
+.addressBar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px groove #efede6;
+  padding: 8px 10px;
+  background: #bdbbb2;
+  font-size: 0.73rem;
+}
+
+.address {
+  overflow: hidden;
+  border: 2px inset #e7e4da;
+  padding: 5px 8px;
+  background: #ece9df;
+  white-space: nowrap;
+}
+
+.searchPage {
+  min-height: 100%;
+  padding: clamp(28px, 6vw, 74px) clamp(18px, 9vw, 110px);
+  background: #e3dfd3;
+}
+
+.searchPage h2 {
+  margin: 0 0 9px;
+  color: #192b22;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.searchPage > p {
+  margin: 0 0 24px;
+  color: #555249;
+  font-size: 0.72rem;
+}
+
+.searchForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 660px;
+  gap: 8px;
+}
+
+.searchForm input {
+  min-width: 0;
+  border: 2px inset #efede4;
+  outline: 0;
+  padding: 10px 12px;
+  background: #f2efe6;
+  color: #141713;
+}
+
+.button,
+.audioButton {
+  border: 2px outset #eeeade;
+  background: #bdbbb2;
+  color: #080808;
+  cursor: pointer;
+}
+
+.button {
+  min-width: 90px;
+  padding: 7px 15px;
+}
+
+.button:active {
+  border-style: inset;
+}
+
+.results {
+  display: grid;
+  max-width: 720px;
+  gap: 18px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results a {
+  color: #273b74;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+}
+
+.results p {
+  margin: 4px 0 0;
+  color: #3e413c;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.resultUrl {
+  color: #355b39;
+  font-size: 0.62rem;
+}
+
+.audioBody {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: #b9b7ad;
+}
+
+.audioPanel {
+  width: min(650px, 100%);
+  border: 3px ridge #e1ded4;
+  padding: clamp(18px, 5vw, 44px);
+  background: #a6a49c;
+}
+
+.audioDisplay {
+  position: relative;
+  min-height: 165px;
+  border: 4px inset #dad7ce;
+  padding: 26px;
+  background: #090b08;
+  color: #a9bc9b;
+  text-align: center;
+}
+
+.audioDisplay strong {
+  display: block;
+  margin-bottom: 28px;
+  color: #d1d3c8;
+  font-size: clamp(1rem, 3vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.levels {
+  height: 36px;
+  background: repeating-linear-gradient(90deg, #477839 0 5px, transparent 5px 8px);
+  clip-path: polygon(0 84%, 8% 55%, 16% 78%, 25% 30%, 34% 69%, 43% 48%, 53% 76%, 64% 54%, 76% 81%, 87% 40%, 100% 73%, 100% 100%, 0 100%);
+  opacity: 0.7;
+}
+
+.audioControls {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.audioButton {
+  width: 52px;
+  height: 42px;
+  cursor: not-allowed;
+  font-size: 1rem;
+}
+
+.audioTrack {
+  height: 11px;
+  border: 3px inset #d5d2c8;
+  background: #77786f;
+}
+
+.audioPending {
+  margin: 16px 0 0;
+  color: #42433e;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.diaryBody {
+  background: #e3dfd5;
+  color: #161713;
+}
+
+.diaryPage {
+  width: min(760px, 100%);
+  min-height: 100%;
+  padding: clamp(26px, 7vw, 78px);
+  background:
+    linear-gradient(90deg, transparent 49px, rgb(120 74 66 / 0.15) 50px, transparent 51px),
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgb(52 67 75 / 0.13) 28px),
+    #e8e4da;
+  font-size: clamp(0.76rem, 1.5vw, 0.96rem);
+  line-height: 1.75;
+}
+
+.entry + .entry {
+  margin-top: 34px;
+}
+
+.entry time {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.entry p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.resultBody {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: #e3dfd3;
+  text-align: center;
+}
+
+.resultBody h2 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.resultBody p {
+  max-width: 480px;
+  color: #494b44;
+  line-height: 1.65;
+}
+
+.inlineReturn {
+  color: #273b74;
+}
+
+.photoPage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(10px, 4vw, 42px);
+  background: #030303;
+}
+
+.photoLink {
+  display: block;
+  max-width: min(1040px, 100%);
+  max-height: 100%;
+  border: 12px solid #14130f;
+  box-shadow: 0 0 0 1px #5a5547, 0 24px 80px #000;
+}
+
+.photoLink img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 44px);
+  object-fit: contain;
+}
+
+.photoReturn {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  color: #77736a;
+  font-size: 0.62rem;
+  text-decoration: none;
+}
+
+.anomalyPage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #010101;
+  color: #73736f;
+}
+
+.anomalyPage::after {
+  position: absolute;
+  inset: -35%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.94' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  animation: quietNoise 0.7s steps(2) infinite;
+  content: "";
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+.anomalyCode {
+  margin: 0;
+  font-size: clamp(0.68rem, 1.4vw, 0.82rem);
+  letter-spacing: 0.3em;
+}
+
+.anomalyReturn {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 14px;
+  width: 26px;
+  height: 22px;
+  color: #242421;
+  font-size: 0.66rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+@keyframes quietNoise {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(1.4%, -0.8%, 0); }
+  100% { transform: translate3d(-0.8%, 1.2%, 0); }
+}
+
+@media (max-width: 640px) {
+  .addressBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .addressBar > span:first-child {
+    display: none;
+  }
+
+  .searchPage {
+    padding: 28px 16px;
+  }
+
+  .searchForm {
+    grid-template-columns: 1fr;
+  }
+
+  .results {
+    margin-top: 24px;
+  }
+
+  .audioBody {
+    padding: 10px;
+  }
+
+  .diaryPage {
+    padding: 28px 18px 42px 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anomalyPage::after {
+    animation: none;
+  }
+}

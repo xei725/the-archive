@@ -1,0 +1,12 @@
+.room {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.return {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+}

@@ -1,0 +1,5 @@
+Asset contract fulfilled:
+public/assets/entrance/banquet-01.webp
+
+Source: the user's shared ChatGPT conversation.
+The selected source is a text-free black-and-white banquet photograph with one masked guest.
