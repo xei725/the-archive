@@ -9,7 +9,7 @@ export default function WebResultPage() {
         <div>
           <h2>Page not yet archived.</h2>
           <p>This local result is a safe placeholder. It does not connect to any unfinished world or external search service.</p>
-          <Link className={styles.inlineReturn} href="/web">[ return to search ]</Link>
+          <Link className={styles.inlineReturn} href="/web" prefetch={false}>[ return to search ]</Link>
         </div>
       </div>
     </LobbyProgramShell>

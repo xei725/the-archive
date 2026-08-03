@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- The entrance must render the original photograph without optimization. */
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -6,6 +7,8 @@ import { entranceHotspots } from "@/data/entrance-hotspots";
 import styles from "./photo-entrance.module.css";
 
 const TRANSITION_MS = 680;
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ENTRANCE_IMAGE = `${BASE_PATH}/assets/entrance/banquet-01.webp`;
 
 export function PhotoEntrance({ imageAvailable }: { imageAvailable: boolean }) {
   const router = useRouter();
@@ -32,10 +35,11 @@ export function PhotoEntrance({ imageAvailable }: { imageAvailable: boolean }) {
 
   return (
     <main className={[styles.entrance, leaving ? styles.leaving : ""].filter(Boolean).join(" ")} aria-label="Photographic entrance">
-      <div
-        className={[styles.photograph, imageAvailable ? styles.photographReady : ""].filter(Boolean).join(" ")}
-        aria-hidden="true"
-      />
+      {imageAvailable ? (
+        <img className={styles.photograph} src={ENTRANCE_IMAGE} alt="" draggable={false} />
+      ) : (
+        <div className={styles.photograph} aria-hidden="true" />
+      )}
       <div className={styles.vignette} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
       <nav className={styles.hotspots} aria-label="Hidden entrances">
