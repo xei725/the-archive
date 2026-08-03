@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { lobbyHotspots, type LobbyDestination } from "@/data/lobby-hotspots";
 import styles from "./desktop-lobby.module.css";
 
-const LOBBY_IMAGE = "/assets/lobby/desktop-lobby.png";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const LOBBY_IMAGE = `${BASE_PATH}/assets/lobby/desktop-lobby.png`;
 const TRANSITION_MS = 160;
-const LOBBY_DESTINATIONS = [...new Set(lobbyHotspots.map(({ href }) => href))];
 
 type Size = { width: number; height: number };
 type DisplayRect = Size & { left: number; top: number };
@@ -58,10 +58,6 @@ export function DesktopLobby({ imageAvailable }: { imageAvailable: boolean }) {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    LOBBY_DESTINATIONS.forEach((href) => router.prefetch(href));
-  }, [router]);
 
   const displayRect = imageSize && viewport.width > 0 && viewport.height > 0
     ? fitInside(viewport, imageSize)

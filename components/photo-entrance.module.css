@@ -25,15 +25,15 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-position: 46% 50%;
-  background-repeat: no-repeat;
-  background-size: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 50%;
   filter: grayscale(1) contrast(1.04) brightness(0.94) sepia(0.06);
   animation: exposure-drift 17s ease-in-out infinite;
-}
-
-.photographReady {
-  background-image: url("/assets/entrance/banquet-01.webp");
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .vignette,

@@ -2,7 +2,8 @@
 import { LobbyReturn } from "@/components/lobby-return";
 import styles from "@/components/lobby-programs.module.css";
 
-const MYSTERY_PHOTO = "/legacy-site/assets/images/photo-corridor/anomaly-staff-2004.jpg";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const MYSTERY_PHOTO = `${BASE_PATH}/legacy-site/assets/images/photo-corridor/anomaly-staff-2004.jpg`;
 
 export default function WhoAmIPage() {
   return (

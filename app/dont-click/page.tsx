@@ -1,4 +1,6 @@
-import { randomInt } from "node:crypto";
+"use client";
+
+import { useState } from "react";
 import { AnomalyScreen } from "@/components/anomaly-screen";
 
 const ANOMALIES = [
@@ -7,9 +9,7 @@ const ANOMALIES = [
   "GUEST_17 // SESSION STILL OPEN",
 ] as const;
 
-export const dynamic = "force-dynamic";
-
 export default function DontClickPage() {
-  const anomaly = ANOMALIES[randomInt(ANOMALIES.length)];
+  const [anomaly] = useState(() => ANOMALIES[Math.floor(Math.random() * ANOMALIES.length)]);
   return <AnomalyScreen anomaly={anomaly} />;
 }

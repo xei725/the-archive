@@ -64,7 +64,7 @@ export function WebSearch() {
             <ol className={styles.results} data-testid="search-results">
               {results.map(([title, description], index) => (
                 <li key={title}>
-                  <Link href={`/web/result?record=${(offset + index) % SEARCH_RESULTS.length}&q=${encodeURIComponent(submittedQuery)}`}>
+                  <Link prefetch={false} href={`/web/result?record=${(offset + index) % SEARCH_RESULTS.length}&q=${encodeURIComponent(submittedQuery)}`}>
                     {title}
                   </Link>
                   <div className={styles.resultUrl}>local.archive/cache/{(offset + index + 17).toString(16)}</div>

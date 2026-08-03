@@ -10,7 +10,7 @@ export function LobbyReturn({
   label?: string;
 }) {
   return (
-    <Link className={className} href="/computer" aria-label={label} data-testid="return-to-lobby">
+    <Link className={className} href="/computer" prefetch={false} aria-label={label} data-testid="return-to-lobby">
       {children}
     </Link>
   );
