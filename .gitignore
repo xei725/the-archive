@@ -1,0 +1,16 @@
+﻿node_modules/
+.next/
+out/
+dist/
+.cache/
+.tmp/
+.temp/
+.npm-global/
+.runtime/
+.logs/
+.npmrc
+archive.cmd
+archive.ps1
+*.tsbuildinfo
+*.log
+.DS_Store
